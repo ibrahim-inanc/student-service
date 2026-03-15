@@ -1,0 +1,49 @@
+package com.example.student_service.service;
+
+import com.example.student_service.entity.StudentEntity;
+import com.example.student_service.repository.StudentRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+
+@Service
+public class StudentService {
+    @Autowired
+    private final StudentRepository studentRepository;
+
+    public StudentService(StudentRepository studentRepository) {
+        this.studentRepository = studentRepository;
+    }
+
+    // Öğrencileri getir
+
+    public List<StudentEntity> getAllStudents() {
+        return studentRepository.findAll();
+    }
+
+    // Ögrenci kayıt
+
+    public StudentEntity saveStudent(StudentEntity student) {
+        return studentRepository.save(student);
+    }
+
+    // Mevcut Öğrenci güncelleme
+
+    public StudentEntity updateStudent(long id, StudentEntity studentDetails) {
+        StudentEntity existingStudent = studentRepository.findById(id).orElseThrow(() -> new RuntimeException("student not found"));
+        existingStudent.setName(studentDetails.getName());
+        existingStudent.setDepartment(studentDetails.getDepartment());
+        existingStudent.setGender(studentDetails.getGender());
+        existingStudent.setPhoneNumber(studentDetails.getPhoneNumber());
+        existingStudent.setClassroom(studentDetails.getClassroom());
+        return studentRepository.save(existingStudent);
+
+    }
+
+    // Silme İşlemi
+    public void deleteStudent(long id) {
+        studentRepository.deleteById(id);
+    }
+}
