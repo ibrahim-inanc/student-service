@@ -42,6 +42,12 @@ public class StudentService {
 
     }
 
+ // isme göre search enpoint
+    public List<StudentEntity> searchByName(String name){
+        return studentRepository.findByName(name);
+    }
+
+
     // Silme İşlemi
     public void deleteStudent(long id) {
         studentRepository.deleteById(id);

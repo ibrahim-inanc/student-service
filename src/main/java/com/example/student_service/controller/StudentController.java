@@ -12,7 +12,7 @@ import java.util.List;
 public class StudentController {
 
     private final StudentService studentService;
-    @Autowired
+
     public StudentController(StudentService studentService) {
         this.studentService = studentService;
     }
@@ -22,6 +22,10 @@ public class StudentController {
         return studentService.getAllStudents();
     }
 
+    @GetMapping("/search")
+    public List<StudentEntity> searchStudent(@RequestParam String name){
+        return studentService.searchByName(name);
+    }
     @PostMapping
     public StudentEntity createStudent(@RequestBody StudentEntity studentEntity){
         return studentService.saveStudent(studentEntity);
