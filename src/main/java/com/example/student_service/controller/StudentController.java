@@ -2,7 +2,6 @@ package com.example.student_service.controller;
 
 import com.example.student_service.entity.StudentEntity;
 import com.example.student_service.service.StudentService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -23,8 +22,8 @@ public class StudentController {
     }
 
     @GetMapping("/search")
-    public List<StudentEntity> searchStudent(@RequestParam String name){
-        return studentService.searchByName(name);
+    public List<StudentEntity> searchStudent(@RequestParam String name ,  @RequestParam String surname){
+        return studentService.searchByNameAndSurname(name, surname);
     }
     @PostMapping
     public StudentEntity createStudent(@RequestBody StudentEntity studentEntity){
