@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
@@ -46,9 +47,17 @@ public class StudentService {
     }
 
  // isme göre search enpoint
-    public List<StudentEntity> searchByNameAndSurname(String name,String surname) {
-        return studentRepository.findByNameAndSurname(name, surname);
-    }
+ public List<StudentEntity> searchStudents(Optional<String> name, Optional<String> surname) {
+     if (name.isPresent() && surname.isPresent()) {
+         return studentRepository.findByNameAndSurname(name.get(), surname.get());
+     } else if (name.isPresent()) {
+         return studentRepository.findByName(name.get());
+     } else if (surname.isPresent()) {
+         return studentRepository.findBySurname(surname.get());
+     } else {
+         return studentRepository.findAll();
+     }
+ }
 
 
     // Silme İşlemi

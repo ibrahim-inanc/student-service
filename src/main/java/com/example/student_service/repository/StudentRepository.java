@@ -7,6 +7,8 @@ import java.util.List;
 
 public interface StudentRepository extends JpaRepository<StudentEntity,Long> {
 
+    List<StudentEntity> findByName(String name);
+    List<StudentEntity> findBySurname(String surname);
     List<StudentEntity> findByNameAndSurname(String name, String surname);
 
 }

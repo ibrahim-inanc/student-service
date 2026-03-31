@@ -5,6 +5,7 @@ import com.example.student_service.service.StudentService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/student")
@@ -22,8 +23,10 @@ public class StudentController {
     }
 
     @GetMapping("/search")
-    public List<StudentEntity> searchStudent(@RequestParam String name ,  @RequestParam String surname){
-        return studentService.searchByNameAndSurname(name, surname);
+    public List<StudentEntity> searchStudents(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) String surname) {
+        return studentService.searchStudents(Optional.ofNullable(name), Optional.ofNullable(surname));
     }
     @PostMapping
     public StudentEntity createStudent(@RequestBody StudentEntity studentEntity){
