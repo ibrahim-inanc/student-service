@@ -4,7 +4,8 @@ import com.example.student_service.entity.StudentEntity;
 import com.example.student_service.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.util.List;
 
 
@@ -17,9 +18,11 @@ public class StudentService {
         this.studentRepository = studentRepository;
     }
 
+    private static final Logger log = LoggerFactory.getLogger(StudentService.class);
     // Öğrencileri getir
 
     public List<StudentEntity> getAllStudents() {
+        log.info("Tüm öğrenciler getiriliyor");  // Bu satır loglamayı yapar
         return studentRepository.findAll();
     }
 
