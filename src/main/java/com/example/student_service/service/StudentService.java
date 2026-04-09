@@ -1,6 +1,8 @@
 package com.example.student_service.service;
 
+import com.example.student_service.dto.StudentDto;
 import com.example.student_service.entity.StudentEntity;
+import com.example.student_service.mapper.StudentMapper;
 import com.example.student_service.repository.StudentRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,11 +22,13 @@ public class StudentService {
     }
 
     private static final Logger log = LoggerFactory.getLogger(StudentService.class);
-    // Öğrencileri getir
 
-    public List<StudentEntity> getAllStudents() {
+    // Öğrencileri getir
+    public List<StudentDto> getAllStudents() {
+        List<StudentEntity> students = studentRepository.findAll();
         log.info("Tüm öğrenciler getiriliyor");  // Bu satır loglamayı yapar
-        return studentRepository.findAll();
+        return students.stream().map(StudentMapper::toDto)
+                .toList();
     }
 
     // Ögrenci kayıt
@@ -46,20 +50,11 @@ public class StudentService {
 
     }
 
- // isme göre search enpoint
- public List<StudentEntity> searchStudents(Optional<String> name, Optional<String> surname) {
-     if (name.isPresent() && surname.isPresent()) {
-         return studentRepository.findByNameAndSurname(name.get(), surname.get());
-     } else if (name.isPresent()) {
-         return studentRepository.findByName(name.get());
-     } else if (surname.isPresent()) {
-         return studentRepository.findBySurname(surname.get());
-     } else {
-         return studentRepository.findAll();
-     }
- }
 
-
+    public List<StudentEntity> searchStudentsByNamePrefix(String namePrefix) {
+        log.info("Öğrenciler isim ön ekiyle aranıyor: {}", namePrefix);
+        return studentRepository.findByNameStartingWith(namePrefix);
+    }
     // Silme İşlemi
     public void deleteStudent(long id) {
         studentRepository.deleteById(id);

@@ -1,11 +1,11 @@
 package com.example.student_service.controller;
 
+import com.example.student_service.dto.StudentDto;
 import com.example.student_service.entity.StudentEntity;
 import com.example.student_service.service.StudentService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/student")
@@ -18,15 +18,13 @@ public class StudentController {
     }
 
     @GetMapping
-    public List<StudentEntity> getAllStudents(){
+    public List<StudentDto> getAllStudents(){
         return studentService.getAllStudents();
     }
 
     @GetMapping("/search")
-    public List<StudentEntity> searchStudents(
-            @RequestParam(required = false) String name,
-            @RequestParam(required = false) String surname) {
-        return studentService.searchStudents(Optional.ofNullable(name), Optional.ofNullable(surname));
+    public List<StudentEntity> searchStudents(@RequestParam String namePrefix) {
+        return studentService.searchStudentsByNamePrefix(namePrefix);
     }
     @PostMapping
     public StudentEntity createStudent(@RequestBody StudentEntity studentEntity){
